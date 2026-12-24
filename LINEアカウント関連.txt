@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>前川LINEつなげたい☆3000</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .title { font-size: 18px; font-weight: bold; color: #06C755; margin-bottom: 16px; }
+    .goal-badge {
+      display: inline-block; background: #e8f9ee; color: #06C755;
+      font-weight: bold; font-size: 13px; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .current-label { font-size: 13px; color: #666; }
+    .current-num { font-size: 48px; font-weight: 800; color: #111; margin: 4px 0; line-height: 1.1; }
+    .unit { font-size: 18px; font-weight: normal; margin-left: 4px; }
+    .progress-bg { background: #e9ecef; border-radius: 12px; height: 18px; width: 100%; margin: 20px 0 8px; overflow: hidden; }
+    .progress-bar { background: linear-gradient(90deg, #06C755, #00e060); height: 100%; width: 0%; border-radius: 12px; transition: width 0.5s ease; }
+    .stats-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; margin-bottom: 24px; }
+    .remaining-box { background: #fff8e1; border-radius: 12px; padding: 12px; margin-bottom: 24px; }
+    .remaining-text { font-size: 15px; color: #e65100; font-weight: bold; }
+    .share-btn {
+      display: block; background: #06C755; color: #ffffff; text-decoration: none;
+      font-size: 16px; font-weight: bold; padding: 14px; border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(6,199,85,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="goal-badge" id="goalBadge">目標：3,000人</div>
+    <div class="title">前川LINEつなげたい☆3000</div>
+    <div class="current-label">現在の友だち数</div>
+    <div class="current-num"><span id="currentNum">--</span><span class="unit">人</span></div>
+    <div class="progress-bg"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="stats-row">
+      <span id="rateText">達成率 --%</span>
+      <span id="goalText">3,000人</span>
+    </div>
+    <div class="remaining-box">
+      <div class="remaining-text" id="remainingText">読み込み中...</div>
+    </div>
+    <a id="shareBtn" href="#" class="share-btn">LINEで友だちに紹介する</a>
+  </div>
+
+  <script>
+    // https://script.google.com/macros/s/AKfycbweKxQZAJ1gbx-y1YKf_N0aoikboZF_MUTnFKRU_VMnqP89_qJaS3_lfqHrfy9o57jF3w/exec
+    const GAS_API_URL = "ここにGASのウェブアプリURLを貼り付け";
+    // https://lin.ee/56IIvU2
+    const OFFICIAL_ACCOUNT_URL = "ここに友だち追加URLを貼り付け";
+
+    const message = "前川LINEつなげたい☆3000！\nぜひ友だち追加して応援してください✨\n\n▼友だち追加はこちら\n" + OFFICIAL_ACCOUNT_URL;
+    document.getElementById("shareBtn").href = "https://line.me/R/share?text=" + encodeURIComponent(message);
+
+    fetch(GAS_API_URL)
+      .then(res => res.json())
+      .then(data => {
+        const goal = Number(data.goal) || 3000;
+        const current = Number(data.current) || 0;
+        const remaining = Math.max(0, goal - current);
+        const rate = goal > 0 ? Math.min(100, (current / goal) * 100).toFixed(1) : 0;
+
+        document.getElementById("goalBadge").textContent = "目標：" + goal.toLocaleString() + "人";
+        document.getElementById("currentNum").textContent = current.toLocaleString();
+        document.getElementById("progressBar").style.width = rate + "%";
+        document.getElementById("rateText").textContent = "達成率 " + rate + "%";
+        document.getElementById("goalText").textContent = goal.toLocaleString() + "人";
+        document.getElementById("remainingText").textContent = "目標まであと " + remaining.toLocaleString() + " 人！";
+      })
+      .catch(() => {
+        document.getElementById("remainingText").textContent = "数値を取得できませんでした";
+      });
+  </script>
+</body>
+</html>
