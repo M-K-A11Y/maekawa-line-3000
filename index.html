@@ -4,28 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>前川LINEつなげたい☆3000</title>
- <style>
+  <style>
     * {
       box-sizing: border-box;
     }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", sans-serif;
       background-color: #f4f7f6;
       margin: 0;
-      padding: 10px 12px;
-      color: #333;
+      padding: 6px;
+      color: #1A1A1A;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: 6px; /* 上段カードと下段画像の隙間（約1mm） */
       min-height: 100svh;
     }
     .card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 14px 16px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 16px 18px;
       width: 100%;
       max-width: 390px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
       text-align: center;
     }
     .goal-badge {
@@ -33,39 +35,39 @@
       background: #e8f9ee;
       color: #06C755;
       font-weight: bold;
-      font-size: 12px;
-      padding: 3px 10px;
+      font-size: 13px;
+      padding: 4px 14px;
       border-radius: 20px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: bold;
       color: #06C755;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .current-label {
-      font-size: 12px;
-      color: #666;
+      font-size: 13px;
+      color: #555;
     }
     .current-num {
-      font-size: 38px;
+      font-size: 46px;
       font-weight: 800;
-      color: #111;
-      margin: 2px 0;
-      line-height: 1.1;
+      color: #1A1A1A;
+      margin: 2px 0 6px;
+      line-height: 1.05;
     }
     .unit {
-      font-size: 16px;
-      font-weight: normal;
-      margin-left: 3px;
+      font-size: 18px;
+      font-weight: bold;
+      margin-left: 4px;
     }
     .progress-bg {
       background: #e9ecef;
       border-radius: 12px;
       height: 14px;
       width: 100%;
-      margin: 10px 0 4px;
+      margin: 8px 0 6px;
       overflow: hidden;
     }
     .progress-bar {
@@ -78,87 +80,103 @@
     .stats-row {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: bold;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .remaining-box {
-      background: #fff8e1;
+      background: #FFF8DC;
       border-radius: 10px;
-      padding: 8px;
-      margin-bottom: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
     }
     .remaining-text {
-      font-size: 14px;
-      color: #e65100;
+      font-size: 15px;
+      color: #d96b00;
       font-weight: bold;
     }
     .share-btn {
       display: block;
       background: #06C755;
-      color: #ffffff;
+      color: #FFFFFF;
       text-decoration: none;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: bold;
-      padding: 11px;
+      padding: 13px;
       border-radius: 10px;
-      box-shadow: 0 3px 8px rgba(6,199,85,0.3);
+      box-shadow: 0 3px 8px rgba(6,199,85,0.28);
+    }
+    .campaign-wrap {
+      width: 100%;
+      max-width: 390px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      background: #FFF8DC;
     }
     .campaign-img {
       width: 100%;
-      max-height: 36svh;
-      object-fit: contain;
-      border-radius: 10px;
-      margin-top: 10px;
       display: block;
+      height: auto;
     }
   </style>
 </head>
-<bodyflex-direction: column; align-items: center;>
+<body>
+
   <div class="card">
     <div class="goal-badge" id="goalBadge">目標：3,000人</div>
     <div class="title">前川LINEつなげたい☆3000</div>
     <div class="current-label">現在の友だち数</div>
-    <div class="current-num"><span id="currentNum">--</span><span class="unit">人</span></div>
-    <div class="progress-bg"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="current-num"><span id="currentNum">-</span><span class="unit">人</span></div>
+
+    <div class="progress-bg">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
     <div class="stats-row">
-      <span id="rateText">達成率 --%</span>
+      <span id="percentText">達成率 -%</span>
       <span id="goalText">3,000人</span>
     </div>
+
     <div class="remaining-box">
-      <div class="remaining-text" id="remainingText">読み込み中...</div>
+      <div class="remaining-text" id="remainingText">目標まであと - 人！</div>
     </div>
+
     <a id="shareBtn" href="#" class="share-btn">LINEで友だちに紹介する</a>
-  　</div>
- 　 <img src="campaign.jpg" alt="友だち紹介キャンペーン" class="campaign-img">
+  </div>
+
+  <div class="campaign-wrap">
+    <img src="campaign.jpg" alt="友だち紹介キャンペーン" class="campaign-img">
+  </div>
 
   <script>
-    // https://script.google.com/macros/s/AKfycbweKxQZAJ1gbx-y1YKf_N0aoikboZF_MUTnFKRU_VMnqP89_qJaS3_lfqHrfy9o57jF3w/exec
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbweKxQZAJ1gbx-y1YKf_N0aoikboZF_MUTnFKRU_VMnqP89_qJaS3_lfqHrfy9o57jF3w/exec";
-    // https://lin.ee/56IIvU2
-    const OFFICIAL_ACCOUNT_URL = "https://lin.ee/56IIvU2";
+    // ここにGASのウェブアプリURLを貼り付けてください
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbweKxQZAJ1gbx-y1YKf_N0aoikboZF_MUTnFKRU_VMnqP89_qJaS3_lfqHrfy9o57jF3w/exec";
+    // LINE紹介用メッセージ
+    const SHARE_TEXT = "前川LINEつなげたい☆3000！\nぜひ友だち追加して応援してください✨\n\n▼友だち追加はこちら\nhttps://lin.ee/56IlvU2";
 
-    const message = "前川LINEつなげたい☆3000！\nぜひ友だち追加して応援してください✨\n\n▼友だち追加はこちら\n" + OFFICIAL_ACCOUNT_URL;
-    document.getElementById("shareBtn").href = "https://line.me/R/share?text=" + encodeURIComponent(message);
+    document.getElementById("shareBtn").href =
+      "https://line.me/R/share?text=" + encodeURIComponent(SHARE_TEXT);
 
-    fetch(GAS_API_URL)
+    fetch(GAS_URL)
       .then(res => res.json())
       .then(data => {
         const goal = Number(data.goal) || 3000;
         const current = Number(data.current) || 0;
-        const remaining = Math.max(0, goal - current);
-        const rate = goal > 0 ? Math.min(100, (current / goal) * 100).toFixed(1) : 0;
+        const percent = Math.min((current / goal) * 100, 100).toFixed(1);
+        const remaining = Math.max(goal - current, 0);
 
-        document.getElementById("goalBadge").textContent = "目標：" + goal.toLocaleString() + "人";
+        document.getElementById("goalBadge").textContent = `目標：${goal.toLocaleString()}人`;
         document.getElementById("currentNum").textContent = current.toLocaleString();
-        document.getElementById("progressBar").style.width = rate + "%";
-        document.getElementById("rateText").textContent = "達成率 " + rate + "%";
-        document.getElementById("goalText").textContent = goal.toLocaleString() + "人";
-        document.getElementById("remainingText").textContent = "目標まであと " + remaining.toLocaleString() + " 人！";
+        document.getElementById("progressBar").style.width = `${percent}%`;
+        document.getElementById("percentText").textContent = `達成率 ${percent}%`;
+        document.getElementById("goalText").textContent = `${goal.toLocaleString()}人`;
+        document.getElementById("remainingText").textContent =
+          remaining > 0 ? `目標まであと ${remaining.toLocaleString()} 人！` : "目標達成しました🎉";
       })
-      .catch(() => {
-        document.getElementById("remainingText").textContent = "数値を取得できませんでした";
+      .catch(err => {
+        console.error(err);
       });
   </script>
+
 </body>
 </html>
